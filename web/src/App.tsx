@@ -21,6 +21,10 @@ export function App() {
   const [paper, setPaper] = useState<GeneratedPaper | null>(null);
   const [subjectFilter, setSubjectFilter] = useState('ALL');
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [seatCompare, setSeatCompare] = useState<{
+    seatA: GeneratedPaper;
+    seatB: GeneratedPaper;
+  } | null>(null);
 
   const [auditSeed, setAuditSeed] = useState('4829');
   const [auditExpectedHash, setAuditExpectedHash] = useState('');
@@ -68,6 +72,20 @@ export function App() {
       setSubjectFilter('ALL');
       setAuditSeed(assembled.seed);
       setAuditExpectedHash(assembled.paper_hash);
+    } catch (err) {
+      setTermError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async function handleCompareSeats() {
+    setTermError('');
+    if (!blueprint || questions.length === 0) return;
+    try {
+      const [seatA, seatB] = await Promise.all([
+        generatePaper(questions, blueprint, seed1, 'TERM-A01'),
+        generatePaper(questions, blueprint, seed1, 'TERM-A02'),
+      ]);
+      setSeatCompare({ seatA, seatB });
     } catch (err) {
       setTermError(err instanceof Error ? err.message : String(err));
     }
@@ -486,11 +504,38 @@ export function App() {
                   <button className="primary" onClick={handleLaunchExam}>
                     Assemble &amp; Launch Exam
                   </button>
+                  <button className="secondary" onClick={handleCompareSeats}>
+                    Compare Seat A01 vs. Seat A02
+                  </button>
                   <span className="sub">
                     Same seed = identical 200 questions nationwide; Terminal ID shuffles seat order.
                   </span>
                 </div>
                 {termError && <div className="err">{termError}</div>}
+                {seatCompare && (
+                  <div style={{ marginTop: 16 }}>
+                    <div className="okbox">
+                      Identical 200-question set verified (<code>paper_hash</code> match:{' '}
+                      <strong>{String(seatCompare.seatA.paper_hash === seatCompare.seatB.paper_hash)}</strong>
+                      ), presented in different seat orders:
+                    </div>
+                    <div className="seat-compare-grid">
+                      {[seatCompare.seatA, seatCompare.seatB].map((seat) => (
+                        <div className="seat-box" key={seat.terminal_id ?? 'seat'}>
+                          <h4>{seat.terminal_id}</h4>
+                          <div className="mono" style={{ marginBottom: 8 }}>
+                            Hash: {seat.paper_hash.slice(0, 18)}...
+                          </div>
+                          {seat.questions.slice(0, 3).map((q, idx) => (
+                            <div className="seat-row" key={q.id}>
+                              <strong>Q{idx + 1}:</strong> {q.id} ({q.subject} · {q.difficulty})
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {paper && (

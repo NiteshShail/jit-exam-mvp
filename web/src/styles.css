@@ -508,3 +508,31 @@ button.secondary:hover {
   color: var(--primary);
   font-weight: 500;
 }
+
+.seat-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.seat-box {
+  background: var(--surface-pearl);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.seat-box h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.seat-row {
+  font-size: 13px;
+  padding: 6px 0;
+  border-top: 1px solid var(--divider-soft);
+  color: var(--ink-muted-80);
+}

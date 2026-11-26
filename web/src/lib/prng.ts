@@ -24,7 +24,10 @@ export function validateSeed(seed: string): string {
 
 class CounterDRBG {
   private counter = 0;
-  constructor(private readonly seedStr: string) {}
+  private readonly seedStr: string;
+  constructor(seedStr: string) {
+    this.seedStr = seedStr;
+  }
 
   async nextUint32(): Promise<number> {
     const digest = await sha256Bytes(`${this.seedStr}:${this.counter}`);

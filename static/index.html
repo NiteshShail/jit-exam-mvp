@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-Knowledge JIT Exam System</title>
+  <title>Zero-Knowledge JIT Exam System (Local Server)</title>
   <style>
     :root {
       --primary: #0066cc;
@@ -11,6 +11,7 @@
       --ink: #1d1d1f;
       --ink-muted-80: #333333;
       --ink-muted-48: #7a7a7a;
+      --divider-soft: #f0f0f0;
       --hairline: #e0e0e0;
       --canvas: #ffffff;
       --canvas-parchment: #f5f5f7;
@@ -55,12 +56,28 @@
     }
     .sub-nav-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
-    h1 { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; }
+    .hero { margin-bottom: 36px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); margin: 0 0 8px; }
+    .hero h1 { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; }
+    .hero-lead { font-family: var(--font-display); font-size: 21px; font-weight: 400; line-height: 1.38; color: var(--ink-muted-80); margin: 0 0 20px; max-width: 780px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .section-heading { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.012em; margin: 0 0 8px; }
     .sub { color: var(--ink-muted-48); font-size: 14px; margin: 0 0 12px; }
     .pill { font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--canvas); }
     .pill.ok { border-color: #bbf7d0; color: #166534; background: #f0fdf4; }
     .pill.locked { border-color: #fde68a; color: #92400e; background: #fffbeb; }
-    .tabs { display: inline-flex; gap: 6px; background: var(--surface-pearl); border: 1px solid var(--hairline); padding: 4px; border-radius: 9999px; margin: 20px 0 24px; flex-wrap: wrap; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0 28px; }
+    .compare-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; }
+    .compare-card.highlight { border-color: var(--primary); }
+    .compare-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted-48); margin-bottom: 6px; }
+    .compare-card.highlight .compare-label { color: var(--primary); }
+    .compare-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 21px; font-weight: 600; }
+    .compare-card p { margin: 0; font-size: 15px; color: var(--ink-muted-80); line-height: 1.5; }
+    .diagram-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .diagram-scroll { width: 100%; overflow-x: auto; margin-top: 12px; }
+    .diagram-svg { width: 100%; min-width: 760px; display: block; }
+    .divider { border: none; border-top: 1px solid var(--hairline); margin: 40px 0; }
+    .tabs { display: inline-flex; gap: 6px; background: var(--surface-pearl); border: 1px solid var(--hairline); padding: 4px; border-radius: 9999px; margin: 16px 0 24px; flex-wrap: wrap; }
     .tab { background: transparent; color: var(--ink-muted-80); border: none; padding: 8px 18px; border-radius: 9999px; cursor: pointer; font-size: 14px; font-weight: 500; }
     .tab.active { background: var(--ink); color: #ffffff; }
     .card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
@@ -69,13 +86,18 @@
     label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-muted-48); margin-bottom: 6px; }
     input { width: 100%; padding: 11px 14px; border-radius: 11px; border: 1px solid var(--hairline); background: var(--surface-pearl); color: var(--ink); font-size: 15px; outline: none; }
     input:focus { border-color: var(--primary-focus); background: var(--canvas); }
-    button.primary { background: var(--primary); color: #ffffff; border: none; padding: 11px 22px; border-radius: 9999px; font-size: 15px; cursor: pointer; }
-    button.primary:hover { background: var(--primary-focus); }
-    button.secondary { background: var(--surface-pearl); color: var(--ink-muted-80); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 9999px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    a.primary-link, button.primary { display: inline-block; background: var(--primary); color: #ffffff; border: none; padding: 11px 22px; border-radius: 9999px; font-size: 15px; cursor: pointer; text-decoration: none; }
+    a.primary-link:hover, button.primary:hover { background: var(--primary-focus); }
+    a.secondary-link, button.secondary { display: inline-block; background: var(--surface-pearl); color: var(--ink-muted-80); border: 1px solid var(--hairline); padding: 8px 16px; border-radius: 9999px; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; }
+    a.secondary-link:hover, button.secondary:hover { border-color: var(--primary); color: var(--primary); }
     .seed-box { font-family: var(--font-display); font-size: 56px; font-weight: 600; letter-spacing: 0.14em; color: var(--primary); margin: 12px 0 6px; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--ink-muted-48); word-break: break-all; }
     .err { color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; padding: 12px 16px; border-radius: 11px; font-size: 14px; margin-top: 12px; }
     .okbox { color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px 16px; border-radius: 11px; font-size: 14px; margin-top: 12px; }
+    .seat-compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .seat-box { background: var(--surface-pearl); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; }
+    .seat-box h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+    .seat-row { font-size: 13px; padding: 6px 0; border-top: 1px solid var(--divider-soft); color: var(--ink-muted-80); }
     .q-card { border: 1px solid var(--hairline); border-radius: 14px; padding: 18px; margin-bottom: 12px; background: var(--surface-pearl); }
     .q-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; margin-bottom: 8px; }
     .badge { padding: 3px 10px; border-radius: 9999px; background: var(--canvas); border: 1px solid var(--hairline); color: var(--ink-muted-80); font-weight: 500; }
@@ -91,103 +113,186 @@
     <span style="color:#cccccc;">Local AES-256-GCM + CURBy-RNG</span>
   </div>
   <div class="sub-nav">
-    <div class="sub-nav-title">Exam Terminal</div>
+    <div class="sub-nav-title">Zero-Knowledge Exam System</div>
     <div id="bank-status" class="pill locked">Checking bank...</div>
   </div>
 
   <div class="wrap">
-    <h1>Zero-Knowledge Just-in-Time Exam System</h1>
-    <p class="sub">Local AES-256-GCM Question Vault + CURBy Public Randomness + Deterministic SHA-256 PRNG</p>
+    <header class="hero">
+      <p class="hero-eyebrow">For Students, Parents, Educators &amp; Policymakers</p>
+      <h1>An Exam Paper Nobody Can Leak — Because It Doesn't Exist Until 5 Minutes Before Start</h1>
+      <p class="hero-lead">
+        Every exam computer holds a locked digital safe of thousands of questions. Five minutes before the exam, the University of Colorado's public beacon announces a random 4-digit number—and every computer offline builds the exact same test on the spot.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-link" href="#live-simulator">Try the Local Simulator</a>
+        <a class="secondary-link" href="#how-it-works">See How It Works</a>
+      </div>
+    </header>
 
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('invigilator', this)">1. Invigilator &amp; CURBy Beacon</button>
-      <button class="tab" onclick="showTab('terminal', this)">2. Candidate Terminal</button>
-      <button class="tab" onclick="showTab('auditor', this)">3. Post-Exam Auditor</button>
-    </div>
-
-    <section id="tab-invigilator">
-      <div class="grid">
-        <div class="card">
-          <h3>Step A: Unlock Center Question Bank</h3>
-          <p class="sub">Decrypts <code>data/sample_bank.enc</code> into terminal memory using AES-256-GCM.</p>
-          <label for="passphrase">Center Passphrase (Demo default prefilled)</label>
-          <input id="passphrase" type="password" value="NEET-CENTER-DEMO-KEY-2026" />
-          <div style="margin-top: 14px;">
-            <button class="primary" onclick="unlockBank()">Unlock Encrypted Bank</button>
-          </div>
-          <div id="unlock-msg"></div>
+    <section id="how-it-works">
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-label">The Old Way (Why Leaks Happen)</div>
+          <h3>One Paper, Weeks of Risk</h3>
+          <p>Traditional exams finalize one paper weeks ahead of time, passing through printers, couriers, and early downloads. A single leak compromises millions of students.</p>
         </div>
+        <div class="compare-card highlight">
+          <div class="compare-label">Our Approach (Zero-Knowledge JIT)</div>
+          <h3>Assembled Live at T-Minus 5 Minutes</h3>
+          <p>No human—not even the exam authority or engineers—knows which 200 questions will appear until a public 4-digit code is announced 5 minutes before the bell.</p>
+        </div>
+      </div>
 
-        <div class="card">
-          <h3>Step B: Fetch T-5 Min CURBy Pulse</h3>
-          <p class="sub">Queries <code>random.colorado.edu</code> (CURBy-RNG, with offline fallback).</p>
-          <button class="primary" onclick="fetchBeacon()">Fetch Live CURBy Pulse</button>
-          <div id="beacon-result" style="margin-top: 14px;"></div>
+      <div class="diagram-card">
+        <h2 class="section-heading">How All the Pieces Connect</h2>
+        <p class="sub">Four independent parts work together so no single person or server can see or rig the exam early.</p>
+        <div class="diagram-scroll">
+          <svg class="diagram-svg" viewBox="0 0 920 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-Knowledge Exam Flow">
+            <defs>
+              <marker id="flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a7a7a"/></marker>
+              <marker id="flow-arrow-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0066cc"/></marker>
+            </defs>
+            <rect width="100%" height="100%" rx="12" fill="#fafafc"/>
+            <rect x="308" y="148" width="380" height="208" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <text x="328" y="172" fill="#7a7a7a" font-size="11" font-weight="600">OFFLINE EXAM CENTER (NO INTERNET NEEDED DURING TEST)</text>
+            <path d="M 232,248 H 332" fill="none" stroke="#7a7a7a" stroke-width="1.6" marker-end="url(#flow-arrow)"/>
+            <rect x="242" y="226" width="80" height="18" rx="4" fill="#fafafc"/>
+            <text x="282" y="239" fill="#7a7a7a" font-size="10" font-weight="600" text-anchor="middle">LOCKED SAFE</text>
+            <path d="M 488,248 H 532" fill="none" stroke="#7a7a7a" stroke-width="1.6" marker-end="url(#flow-arrow)"/>
+            <path d="M 600,116 V 188" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#flow-arrow-blue)"/>
+            <rect x="610" y="136" width="128" height="20" rx="4" fill="#fafafc"/>
+            <text x="674" y="150" fill="#0066cc" font-size="11" font-weight="600" text-anchor="middle">4-DIGIT CODE (T-5M)</text>
+            <path d="M 668,248 H 728" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#flow-arrow-blue)"/>
+            <rect x="672" y="226" width="54" height="18" rx="4" fill="#fafafc"/>
+            <text x="699" y="239" fill="#0066cc" font-size="10" font-weight="600" text-anchor="middle">200 Qs</text>
+            <rect x="28" y="192" width="204" height="112" rx="14" fill="#ffffff" stroke="#e0e0e0" stroke-width="1.2"/>
+            <text x="46" y="218" fill="#7a7a7a" font-size="10" font-weight="600">1 · DAYS BEFORE EXAM</text>
+            <text x="46" y="242" fill="#1d1d1f" font-size="15" font-weight="600">Exam Authority Server</text>
+            <text x="46" y="264" fill="#333333" font-size="12">Builds 1,200+ tagged Qs</text>
+            <text x="46" y="282" fill="#7a7a7a" font-size="12">Locks inside digital safe</text>
+            <rect x="332" y="192" width="156" height="112" rx="14" fill="#ffffff" stroke="#e0e0e0" stroke-width="1.2"/>
+            <text x="348" y="218" fill="#7a7a7a" font-size="10" font-weight="600">2 · PRE-LOADED</text>
+            <text x="348" y="242" fill="#1d1d1f" font-size="15" font-weight="600">Center Server</text>
+            <text x="348" y="264" fill="#333333" font-size="12">Holds locked file</text>
+            <text x="348" y="282" fill="#7a7a7a" font-size="12">Unreadable early</text>
+            <rect x="468" y="24" width="264" height="92" rx="14" fill="#ffffff" stroke="#0066cc" stroke-width="1.6"/>
+            <text x="486" y="50" fill="#0066cc" font-size="10" font-weight="600">3 · INDEPENDENT PUBLIC CLOCK (T-5 MIN)</text>
+            <text x="486" y="74" fill="#1d1d1f" font-size="15" font-weight="600">University of Colorado (CURBy)</text>
+            <text x="486" y="96" fill="#333333" font-size="12">Broadcasts live unpredictable 4-digit code</text>
+            <rect x="532" y="192" width="136" height="112" rx="14" fill="#ffffff" stroke="#0066cc" stroke-width="1.6"/>
+            <text x="546" y="218" fill="#0066cc" font-size="10" font-weight="600">4 · EXAM PC</text>
+            <text x="546" y="242" fill="#1d1d1f" font-size="15" font-weight="600">Exam Computer</text>
+            <text x="546" y="264" fill="#333333" font-size="12">Code typed 2x</text>
+            <text x="546" y="282" fill="#7a7a7a" font-size="12">Picks 200 Qs</text>
+            <rect x="728" y="192" width="168" height="112" rx="14" fill="#ffffff" stroke="#e0e0e0" stroke-width="1.2"/>
+            <text x="744" y="218" fill="#7a7a7a" font-size="10" font-weight="600">5 · FAIR &amp; AUDITABLE</text>
+            <text x="744" y="242" fill="#1d1d1f" font-size="15" font-weight="600">Student &amp; Public</text>
+            <text x="744" y="264" fill="#333333" font-size="12">Same test nationwide</text>
+            <text x="744" y="282" fill="#7a7a7a" font-size="12">Anyone can verify</text>
+          </svg>
         </div>
       </div>
     </section>
 
-    <section id="tab-terminal" class="hidden">
-      <div class="card">
-        <h3>Candidate Seed Verification</h3>
-        <div class="grid">
-          <div>
-            <label for="seed1">Enter 4-Digit Exam Seed</label>
-            <input id="seed1" maxlength="4" placeholder="e.g. 4829" />
-          </div>
-          <div>
-            <label for="seed2">Confirm 4-Digit Exam Seed</label>
-            <input id="seed2" maxlength="4" placeholder="Re-enter 4-digit code" />
-          </div>
-          <div>
-            <label for="term-id">Terminal ID (Seat Shuffle)</label>
-            <input id="term-id" value="TERM-A01" placeholder="Blank = canonical order" />
-          </div>
-        </div>
-        <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <button class="primary" onclick="launchExam()">Assemble &amp; Launch Exam</button>
-          <span class="sub" style="margin:0;">Same seed = identical 200 questions nationwide; Terminal ID shuffles seat order.</span>
-        </div>
-        <div id="term-err"></div>
+    <hr class="divider" />
+
+    <section id="live-simulator">
+      <h2 class="section-heading">Try the Local Encrypted Simulator</h2>
+      <p class="sub">Unlock the AES-256-GCM vault, fetch a live 4-digit code from CURBy, launch the exam, and compare seat shuffling.</p>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('invigilator', this)">1. Invigilator &amp; CURBy Beacon</button>
+        <button class="tab" onclick="showTab('terminal', this)">2. Candidate Terminal</button>
+        <button class="tab" onclick="showTab('auditor', this)">3. Post-Exam Auditor</button>
       </div>
 
-      <div id="exam-output" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div>
-            <strong id="exam-title">Assembled Exam Paper</strong>
-            <div class="mono" id="paper-hash"></div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="secondary" onclick="filterSubject('ALL')">All (200)</button>
-            <button class="secondary" onclick="filterSubject('Physics')">Physics (50)</button>
-            <button class="secondary" onclick="filterSubject('Chemistry')">Chemistry (50)</button>
-            <button class="secondary" onclick="filterSubject('Botany')">Botany (50)</button>
-            <button class="secondary" onclick="filterSubject('Zoology')">Zoology (50)</button>
-          </div>
-        </div>
-        <div id="questions-list"></div>
-      </div>
-    </section>
-
-    <section id="tab-auditor" class="hidden">
-      <div class="card">
-        <h3>Post-Exam Public Auditability</h3>
-        <p class="sub">Re-run the deterministic generator with any 4-digit seed to verify blueprint quotas and paper SHA-256 hash.</p>
+      <section id="tab-invigilator">
         <div class="grid">
-          <div>
-            <label for="audit-seed">4-Digit Seed</label>
-            <input id="audit-seed" maxlength="4" placeholder="e.g. 4829" />
+          <div class="card">
+            <h3>Step A: Unlock Center Question Bank</h3>
+            <p class="sub">Decrypts <code>data/sample_bank.enc</code> into terminal memory using AES-256-GCM.</p>
+            <label for="passphrase">Center Passphrase (Demo default prefilled)</label>
+            <input id="passphrase" type="password" value="NEET-CENTER-DEMO-KEY-2026" />
+            <div style="margin-top: 14px;">
+              <button class="primary" onclick="unlockBank()">Unlock Encrypted Bank</button>
+            </div>
+            <div id="unlock-msg"></div>
           </div>
-          <div>
-            <label for="audit-hash">Expected Paper Hash (Optional)</label>
-            <input id="audit-hash" placeholder="Paste paper_hash from Candidate Terminal" />
+
+          <div class="card">
+            <h3>Step B: Fetch T-5 Min CURBy Pulse</h3>
+            <p class="sub">Queries <code>random.colorado.edu</code> (CURBy-RNG, with offline fallback).</p>
+            <button class="primary" onclick="fetchBeacon()">Fetch Live CURBy Pulse</button>
+            <div id="beacon-result" style="margin-top: 14px;"></div>
           </div>
         </div>
-        <div style="margin-top: 16px;">
-          <button class="primary" onclick="runAudit()">Verify Paper &amp; Blueprint</button>
+      </section>
+
+      <section id="tab-terminal" class="hidden">
+        <div class="card">
+          <h3>Candidate Seed Verification</h3>
+          <div class="grid">
+            <div>
+              <label for="seed1">Enter 4-Digit Exam Seed</label>
+              <input id="seed1" maxlength="4" value="4829" placeholder="e.g. 4829" />
+            </div>
+            <div>
+              <label for="seed2">Confirm 4-Digit Exam Seed</label>
+              <input id="seed2" maxlength="4" value="4829" placeholder="Re-enter 4-digit code" />
+            </div>
+            <div>
+              <label for="term-id">Terminal ID (Seat Shuffle)</label>
+              <input id="term-id" value="TERM-A01" placeholder="Blank = canonical order" />
+            </div>
+          </div>
+          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <button class="primary" onclick="launchExam()">Assemble &amp; Launch Exam</button>
+            <button class="secondary" onclick="compareSeats()">Compare Seat A01 vs. Seat A02</button>
+            <span class="sub" style="margin:0;">Same seed = identical 200 questions nationwide; Terminal ID shuffles seat order.</span>
+          </div>
+          <div id="term-err"></div>
+          <div id="seat-compare-box"></div>
         </div>
-        <div id="audit-output" style="margin-top: 14px;"></div>
-      </div>
+
+        <div id="exam-output" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <strong id="exam-title">Assembled Exam Paper</strong>
+              <div class="mono" id="paper-hash"></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="secondary" onclick="filterSubject('ALL')">All (200)</button>
+              <button class="secondary" onclick="filterSubject('Physics')">Physics (50)</button>
+              <button class="secondary" onclick="filterSubject('Chemistry')">Chemistry (50)</button>
+              <button class="secondary" onclick="filterSubject('Botany')">Botany (50)</button>
+              <button class="secondary" onclick="filterSubject('Zoology')">Zoology (50)</button>
+            </div>
+          </div>
+          <div id="questions-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-auditor" class="hidden">
+        <div class="card">
+          <h3>Post-Exam Public Auditability</h3>
+          <p class="sub">Re-run the deterministic generator with any 4-digit seed to verify blueprint quotas and paper SHA-256 hash.</p>
+          <div class="grid">
+            <div>
+              <label for="audit-seed">4-Digit Seed</label>
+              <input id="audit-seed" maxlength="4" value="4829" placeholder="e.g. 4829" />
+            </div>
+            <div>
+              <label for="audit-hash">Expected Paper Hash (Optional)</label>
+              <input id="audit-hash" placeholder="Paste paper_hash from Candidate Terminal" />
+            </div>
+          </div>
+          <div style="margin-top: 16px;">
+            <button class="primary" onclick="runAudit()">Verify Paper &amp; Blueprint</button>
+          </div>
+          <div id="audit-output" style="margin-top: 14px;"></div>
+        </div>
+      </section>
     </section>
   </div>
 
@@ -274,6 +379,44 @@
       document.getElementById('exam-title').textContent = `Seed ${data.seed} · Terminal ${data.terminal_id || 'Canonical'} (${data.total_questions} Questions)`;
       document.getElementById('paper-hash').textContent = `Paper SHA-256: ${data.paper_hash}`;
       filterSubject('ALL');
+    }
+
+    async function compareSeats() {
+      const errBox = document.getElementById('term-err');
+      const box = document.getElementById('seat-compare-box');
+      errBox.innerHTML = '';
+      box.innerHTML = '';
+      const seed = document.getElementById('seed1').value;
+      const [r1, r2] = await Promise.all([
+        fetch('/api/generate-paper', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seed, seed_confirm: seed, terminal_id: 'TERM-A01' })
+        }),
+        fetch('/api/generate-paper', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seed, seed_confirm: seed, terminal_id: 'TERM-A02' })
+        })
+      ]);
+      const d1 = await r1.json();
+      const d2 = await r2.json();
+      if (!r1.ok || !r2.ok) {
+        errBox.innerHTML = `<div class="err">${d1.detail || d2.detail}</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="okbox">Identical 200-question set verified (<code>paper_hash</code> match: <strong>${d1.paper_hash === d2.paper_hash}</strong>), presented in different seat orders:</div>
+        <div class="seat-compare-grid">
+          ${[d1, d2].map(s => `
+            <div class="seat-box">
+              <h4>${s.terminal_id}</h4>
+              <div class="mono" style="margin-bottom:8px;">Hash: ${s.paper_hash.slice(0, 18)}...</div>
+              ${s.questions.slice(0, 3).map((q, idx) => `<div class="seat-row"><strong>Q${idx + 1}:</strong> ${q.id} (${q.subject} · ${q.difficulty})</div>`).join('')}
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function filterSubject(subj) {
