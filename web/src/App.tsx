@@ -91,18 +91,25 @@ export function App() {
     paper?.questions.filter((q) => subjectFilter === 'ALL' || q.subject === subjectFilter) ?? [];
 
   return (
-    <div className="wrap">
-      <header className="header">
-        <div>
-          <h1>Zero-Knowledge Just-in-Time Exam System</h1>
-          <div className="sub">
-            Browser-Only GitHub Pages Demo · WebCrypto SHA-256 PRNG + CURBy Quantum Beacon
-          </div>
-        </div>
-        <div className="pill">
+    <>
+      <div className="global-nav">
+        <span className="brand">JIT Exam · Zero-Knowledge MVP</span>
+        <span className="nav-meta">WebCrypto SHA-256 + CURBy-RNG</span>
+      </div>
+      <div className="sub-nav">
+        <div className="sub-nav-title">Exam Terminal</div>
+        <div className={`pill ${questions.length > 0 ? 'ready' : ''}`}>
           {questions.length > 0 ? `Bank Ready (${questions.length} Qs)` : 'Loading bank...'}
         </div>
-      </header>
+      </div>
+
+      <div className="wrap">
+        <header className="hero">
+          <h1>Zero-Knowledge Just-in-Time Exam System</h1>
+          <p className="sub">
+            Browser-Only GitHub Pages Demo · WebCrypto SHA-256 PRNG + CURBy Public Randomness
+          </p>
+        </header>
 
       {loadError && <div className="err">Failed to load local bank: {loadError}</div>}
 
@@ -231,7 +238,7 @@ export function App() {
                     <span className="badge">{q.difficulty}</span>
                     <span className="badge">{q.question_type}</span>
                   </div>
-                  <div>{q.stem}</div>
+                  <div className="q-stem">{q.stem}</div>
                   <div className="opts">
                     {q.options.map((opt, oi) => (
                       <button
@@ -298,6 +305,7 @@ export function App() {
           )}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

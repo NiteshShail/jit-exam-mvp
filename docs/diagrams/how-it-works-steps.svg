@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="how-it-works-steps-title how-it-works-steps-desc" id="how-it-works-steps-root">
+        <title id="how-it-works-steps-title">How a Zero-Knowledge Exam Prevents Leaks</title>
+        <desc id="how-it-works-steps-desc">Five sequential stages from building a locked question vault to announcing a live 4-digit code five minutes before the exam and verifying fairness afterward.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #how-it-works-steps-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', Georgia, serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #how-it-works-steps-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #how-it-works-steps-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#how-it-works-steps-root .diagram-container { overflow-x: visible; }
+}</style>
+  </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Contiguous 5-stage horizontal rail -->
+        <g aria-hidden="true">
+          <rect x="80" y="240" width="224" height="48" fill="#2d3142" data-role="rail" data-step="vault" data-index="1" fill-opacity="0.05"/>
+          <rect x="304" y="240" width="224" height="48" fill="#2d3142" data-role="rail" data-step="centers" data-index="2" fill-opacity="0.09"/>
+          <rect x="528" y="240" width="224" height="48" fill="#bf4520" data-role="rail" data-step="beacon" data-index="3" data-focal="true" fill-opacity="0.08"/>
+          <rect x="752" y="240" width="224" height="48" fill="#2d3142" data-role="rail" data-step="assemble" data-index="4" fill-opacity="0.09"/>
+          <rect x="976" y="240" width="224" height="48" fill="#2d3142" data-role="rail" data-step="audit" data-index="5" fill-opacity="0.05"/>
+          <line x1="528" y1="240" x2="752" y2="240" stroke="#bf4520" stroke-width="1"/>
+          <line x1="528" y1="288" x2="752" y2="288" stroke="#bf4520" stroke-width="1"/>
+        </g>
+
+        <!-- Step numbers -->
+        <g font-family="'Geist Mono', monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
+          <text x="192" y="164" fill="#4f5d75" data-role="number" data-step="vault">01</text>
+          <text x="416" y="164" fill="#4f5d75" data-role="number" data-step="centers">02</text>
+          <text x="640" y="164" fill="#bf4520" data-role="number" data-step="beacon">03</text>
+          <text x="864" y="164" fill="#4f5d75" data-role="number" data-step="assemble">04</text>
+          <text x="1088" y="164" fill="#4f5d75" data-role="number" data-step="audit">05</text>
+        </g>
+
+        <!-- Guide lines -->
+        <g aria-hidden="true" stroke-width="1">
+          <line x1="192" y1="184" x2="192" y2="220" stroke="#bfc0c0"/>
+          <line x1="416" y1="184" x2="416" y2="220" stroke="#bfc0c0"/>
+          <line x1="640" y1="184" x2="640" y2="220" stroke="#bf4520"/>
+          <line x1="864" y1="184" x2="864" y2="220" stroke="#bfc0c0"/>
+          <line x1="1088" y1="184" x2="1088" y2="220" stroke="#bfc0c0"/>
+        </g>
+
+        <!-- Medallions with opaque paper masks -->
+        <g aria-hidden="true" fill="#f5f5f5" stroke-width="1">
+          <circle cx="192" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="vault"/>
+          <circle cx="416" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="centers"/>
+          <circle cx="640" cy="264" r="36" stroke="none"/>
+          <circle cx="640" cy="264" r="36" fill="#bf4520" stroke="#bf4520" data-role="medallion" data-step="beacon" data-focal="true" fill-opacity="0.08"/>
+          <circle cx="864" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="assemble"/>
+          <circle cx="1088" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="audit"/>
+        </g>
+
+        <!-- 24x24 Monochrome Icons (centered at medallion_cx - 12, 252) -->
+        <g aria-hidden="true" fill="none" stroke="#2d3142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 01: Vault / Database -->
+          <g transform="translate(180,252)">
+            <ellipse cx="12" cy="6" rx="8" ry="3"/>
+            <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/>
+            <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+          </g>
+          <!-- 02: Desktop / Offline Center PC -->
+          <g transform="translate(404,252)">
+            <path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10"/>
+            <path d="M7 20h10"/>
+            <path d="M9 16v4"/>
+            <path d="M15 16v4"/>
+          </g>
+          <!-- 03: Focal Beacon / Broadcast -->
+          <g transform="translate(628,252)" stroke="#bf4520">
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M16.24 7.76a6 6 0 0 1 0 8.49"/>
+            <path d="M7.76 16.24a6 6 0 0 1 0 -8.49"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            <path d="M4.93 19.07a10 10 0 0 1 0 -14.14"/>
+          </g>
+          <!-- 04: Laptop / Exam Screen -->
+          <g transform="translate(852,252)">
+            <path d="M3 19l18 0"/>
+            <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/>
+          </g>
+          <!-- 05: Shield Check / Public Audit -->
+          <g transform="translate(1076,252)">
+            <path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </g>
+        </g>
+
+        <!-- Titles & Descriptions -->
+        <g font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+          <text x="192" y="360" fill="#2d3142">Build Question Vault</text>
+          <text x="416" y="360" fill="#2d3142">Send to Exam Centers</text>
+          <text x="640" y="360" fill="#bf4520">Public 4-Digit Code</text>
+          <text x="864" y="360" fill="#2d3142">Instant Local Exam</text>
+          <text x="1088" y="360" fill="#2d3142">Open Public Audit</text>
+        </g>
+
+        <g font-family="'Geist Mono', monospace" font-size="9" fill="#4f5d75" text-anchor="middle">
+          <text x="192" y="388">1,200+ tagged questions</text>
+          <text x="192" y="408">sealed in a digital safe</text>
+
+          <text x="416" y="388">Same locked file sits</text>
+          <text x="416" y="408">offline on every PC</text>
+
+          <text x="640" y="388">Unpredictable live code</text>
+          <text x="640" y="408">announced 5 mins prior</text>
+
+          <text x="864" y="388">Each PC builds the exact</text>
+          <text x="864" y="408">same 200-question test</text>
+
+          <text x="1088" y="388">Anyone can re-run the</text>
+          <text x="1088" y="408">code to verify fairness</text>
+        </g>
+
+        <!-- Bottom Legend Strip -->
+        <line x1="80" y1="600" x2="1200" y2="600" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+        <g font-family="'Geist Mono', monospace" font-size="9" fill="#4f5d75">
+          <circle cx="96" cy="636" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          <text x="112" y="639">Stage</text>
+
+          <circle cx="204" cy="636" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+          <text x="220" y="639" fill="#bf4520">Focal step (T-5 min randomness)</text>
+
+          <text x="1200" y="639" text-anchor="end" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="13">Equal spacing shows order, not elapsed time.</text>
+        </g>
+      </svg>
