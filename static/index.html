@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Knowledge JIT Exam System (Python + CURBy)</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --border: #1f2937;
+      --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8;
+      --green: #22c55e; --amber: #f59e0b; --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .pill { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); }
+    .pill.ok { border-color: #166534; color: #86efac; background: #052e16; }
+    .pill.locked { border-color: #92400e; color: #fde68a; background: #451a03; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab.active { background: #0c4a6e; color: #e0f2fe; border-color: var(--accent); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #374151; background: #030712; color: var(--text); font-size: 0.95rem; }
+    button { background: var(--accent); color: #082f49; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #1f2937; color: var(--text); border: 1px solid #374151; }
+    .seed-box { font-size: 2.4rem; font-weight: 800; letter-spacing: 0.25em; color: var(--accent); font-family: ui-monospace, monospace; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; word-break: break-all; }
+    .err { color: #fca5a5; background: #450a0a; border: 1px solid #991b1b; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+    .okbox { color: #86efac; background: #052e16; border: 1px solid #166534; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+    .q-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; background: #090e1a; }
+    .q-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+    .badge { padding: 2px 8px; border-radius: 6px; background: #1f2937; color: #e5e7eb; }
+    .opts { display: grid; gap: 6px; margin-top: 8px; }
+    .opt { padding: 8px 10px; border-radius: 6px; border: 1px solid #1f2937; background: #111827; font-size: 0.9rem; cursor: pointer; text-align: left; color: var(--text); font-weight: 400; }
+    .opt.selected { border-color: var(--accent); background: #0c4a6e; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Zero-Knowledge Just-in-Time Exam System</h1>
+        <div class="sub">Local AES-256-GCM Bank + CURBy Quantum Beacon + Deterministic SHA-256 PRNG</div>
+      </div>
+      <div id="bank-status" class="pill locked">Checking bank...</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('invigilator', this)">1. Invigilator &amp; CURBy Beacon</button>
+      <button class="tab" onclick="showTab('terminal', this)">2. Candidate Terminal</button>
+      <button class="tab" onclick="showTab('auditor', this)">3. Post-Exam Auditor</button>
+    </div>
+
+    <!-- TAB 1: INVIGILATOR -->
+    <section id="tab-invigilator">
+      <div class="grid">
+        <div class="card">
+          <h3>Step A: Unlock Center Question Bank</h3>
+          <p class="sub">Decrypts <code>data/sample_bank.enc</code> into terminal memory using AES-256-GCM.</p>
+          <label for="passphrase">Center Passphrase (Demo default prefilled)</label>
+          <input id="passphrase" type="password" value="NEET-CENTER-DEMO-KEY-2026" />
+          <div style="margin-top: 12px;">
+            <button onclick="unlockBank()">Unlock Encrypted Bank</button>
+          </div>
+          <div id="unlock-msg"></div>
+        </div>
+
+        <div class="card">
+          <h3>Step B: Fetch T-5 Min CURBy Quantum Pulse</h3>
+          <p class="sub">Queries <code>random.colorado.edu</code> (with offline fallback if air-gapped).</p>
+          <button onclick="fetchBeacon()">Fetch Live CURBy Pulse</button>
+          <div id="beacon-result" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CANDIDATE TERMINAL -->
+    <section id="tab-terminal" class="hidden">
+      <div class="card">
+        <h3>Candidate Seed Verification (Double-Entry)</h3>
+        <div class="grid">
+          <div>
+            <label for="seed1">Enter 4-Digit Exam Seed</label>
+            <input id="seed1" maxlength="4" placeholder="e.g. 4829" />
+          </div>
+          <div>
+            <label for="seed2">Confirm 4-Digit Exam Seed</label>
+            <input id="seed2" maxlength="4" placeholder="Re-enter 4-digit code" />
+          </div>
+          <div>
+            <label for="term-id">Terminal ID (Seat Shuffle)</label>
+            <input id="term-id" value="TERM-A01" placeholder="Leave blank for canonical order" />
+          </div>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button onclick="launchExam()">Assemble &amp; Launch Exam</button>
+          <span class="sub">Same seed = identical 200 questions nationwide; Terminal ID shuffles seat order.</span>
+        </div>
+        <div id="term-err"></div>
+      </div>
+
+      <div id="exam-output" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong id="exam-title">Assembled Exam Paper</strong>
+            <div class="mono" id="paper-hash"></div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="secondary" onclick="filterSubject('ALL')">All (200)</button>
+            <button class="secondary" onclick="filterSubject('Physics')">Physics (50)</button>
+            <button class="secondary" onclick="filterSubject('Chemistry')">Chemistry (50)</button>
+            <button class="secondary" onclick="filterSubject('Botany')">Botany (50)</button>
+            <button class="secondary" onclick="filterSubject('Zoology')">Zoology (50)</button>
+          </div>
+        </div>
+        <div id="questions-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUDITOR -->
+    <section id="tab-auditor" class="hidden">
+      <div class="card">
+        <h3>Post-Exam Public Auditability</h3>
+        <p class="sub">Re-run the deterministic generator with any 4-digit seed to verify blueprint quotas and paper SHA-256 hash.</p>
+        <div class="grid">
+          <div>
+            <label for="audit-seed">4-Digit Seed</label>
+            <input id="audit-seed" maxlength="4" placeholder="e.g. 4829" />
+          </div>
+          <div>
+            <label for="audit-hash">Expected Paper Hash (Optional)</label>
+            <input id="audit-hash" placeholder="Paste paper_hash from Candidate Terminal" />
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button onclick="runAudit()">Verify Paper &amp; Blueprint</button>
+        </div>
+        <div id="audit-output" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentPaper = null;
+    let answers = {};
+
+    function showTab(name, btn) {
+      ['invigilator', 'terminal', 'auditor'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function refreshStatus() {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+      const pill = document.getElementById('bank-status');
+      if (data.unlocked) {
+        pill.className = 'pill ok';
+        pill.textContent = `Bank Unlocked (${data.question_count} Qs)`;
+      } else {
+        pill.className = 'pill locked';
+        pill.textContent = `Bank Locked (${data.cipher})`;
+      }
+    }
+
+    async function unlockBank() {
+      const passphrase = document.getElementById('passphrase').value;
+      const box = document.getElementById('unlock-msg');
+      const res = await fetch('/api/unlock-bank', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passphrase })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        box.innerHTML = `<div class="err">${data.detail}</div>`;
+      } else {
+        box.innerHTML = `<div class="okbox">Unlocked ${data.question_count} questions.<br><span class="mono">Fingerprint: ${data.fingerprint}</span></div>`;
+        refreshStatus();
+      }
+    }
+
+    async function fetchBeacon() {
+      const box = document.getElementById('beacon-result');
+      box.innerHTML = '<div class="sub">Querying random.colorado.edu...</div>';
+      const res = await fetch('/api/beacon/curby');
+      const data = await res.json();
+      document.getElementById('seed1').value = data.seed;
+      document.getElementById('seed2').value = data.seed;
+      document.getElementById('audit-seed').value = data.seed;
+      box.innerHTML = `
+        <div class="seed-box">${data.seed}</div>
+        <div class="sub" style="margin-top:6px;">Source: <strong>${data.source}</strong> | Round: <code>${data.round}</code></div>
+        <div class="mono" style="margin-top:4px; color:#9ca3af;">Pulse SHA-256: ${data.pulse_hash}</div>
+      `;
+    }
+
+    async function launchExam() {
+      const errBox = document.getElementById('term-err');
+      errBox.innerHTML = '';
+      const payload = {
+        seed: document.getElementById('seed1').value,
+        seed_confirm: document.getElementById('seed2').value,
+        terminal_id: document.getElementById('term-id').value
+      };
+      const res = await fetch('/api/generate-paper', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errBox.innerHTML = `<div class="err">${data.detail}</div>`;
+        return;
+      }
+      currentPaper = data;
+      answers = {};
+      document.getElementById('audit-seed').value = data.seed;
+      document.getElementById('audit-hash').value = data.paper_hash;
+      document.getElementById('exam-output').classList.remove('hidden');
+      document.getElementById('exam-title').textContent = `Seed ${data.seed} | Terminal ${data.terminal_id || 'Canonical'} (${data.total_questions} Questions)`;
+      document.getElementById('paper-hash').textContent = `Paper SHA-256: ${data.paper_hash}`;
+      filterSubject('ALL');
+    }
+
+    function filterSubject(subj) {
+      if (!currentPaper) return;
+      const list = document.getElementById('questions-list');
+      const qs = subj === 'ALL' ? currentPaper.questions : currentPaper.questions.filter(q => q.subject === subj);
+      list.innerHTML = qs.slice(0, 50).map((q, idx) => `
+        <div class="q-card">
+          <div class="q-meta">
+            <span class="badge">#${idx + 1}</span>
+            <span class="badge">${q.id}</span>
+            <span class="badge">${q.subject}</span>
+            <span class="badge">${q.difficulty}</span>
+            <span class="badge">${q.question_type}</span>
+          </div>
+          <div>${q.stem}</div>
+          <div class="opts">
+            ${q.options.map((opt, oi) => `
+              <button class="opt ${answers[q.id] === oi ? 'selected' : ''}" onclick="selectOpt('${q.id}', ${oi}, '${subj}')">
+                ${String.fromCharCode(65 + oi)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('') + (qs.length > 50 ? `<div class="sub">Showing first 50 of ${qs.length} questions. Filter by subject to view all 50 per section.</div>` : '');
+    }
+
+    function selectOpt(qid, oi, subj) {
+      answers[qid] = oi;
+      filterSubject(subj);
+    }
+
+    async function runAudit() {
+      const box = document.getElementById('audit-output');
+      const res = await fetch('/api/audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          seed: document.getElementById('audit-seed').value,
+          expected_hash: document.getElementById('audit-hash').value || null
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        box.innerHTML = `<div class="err">${data.detail}</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="${data.blueprint_valid && data.hash_match ? 'okbox' : 'err'}">
+          Blueprint Valid: <strong>${data.blueprint_valid}</strong> |
+          Hash Match: <strong>${data.hash_match}</strong> |
+          Total: <strong>${data.total_questions}</strong>
+          <div class="mono" style="margin-top:6px;">Paper SHA-256: ${data.paper_hash}</div>
+        </div>
+      `;
+    }
+
+    refreshStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "exam_name": "NEET-UG Zero-Knowledge JIT Demo",
+  "version": "1.0.0",
+  "total_questions": 200,
+  "duration_minutes": 200,
+  "subjects": [
+    {
+      "name": "Physics",
+      "total": 50,
+      "difficulty_quotas": { "Easy": 15, "Medium": 25, "Hard": 10 },
+      "topics": [
+        "Mechanics & Kinematics",
+        "Electrostatics & Current Electricity",
+        "Optics & Wave Optics",
+        "Modern Physics & Semiconductors",
+        "Thermodynamics & Kinetic Theory"
+      ]
+    },
+    {
+      "name": "Chemistry",
+      "total": 50,
+      "difficulty_quotas": { "Easy": 15, "Medium": 25, "Hard": 10 },
+      "topics": [
+        "Organic Chemistry & Reaction Mechanisms",
+        "Chemical Bonding & Molecular Structure",
+        "Thermodynamics & Chemical Equilibrium",
+        "Electrochemistry & Chemical Kinetics",
+        "Coordination Compounds & d-Block"
+      ]
+    },
+    {
+      "name": "Botany",
+      "total": 50,
+      "difficulty_quotas": { "Easy": 15, "Medium": 25, "Hard": 10 },
+      "topics": [
+        "Plant Physiology & Photosynthesis",
+        "Genetics & Molecular Basis of Inheritance",
+        "Cell Structure & Cell Cycle",
+        "Ecology & Biodiversity",
+        "Plant Kingdom & Morphology"
+      ]
+    },
+    {
+      "name": "Zoology",
+      "total": 50,
+      "difficulty_quotas": { "Easy": 15, "Medium": 25, "Hard": 10 },
+      "topics": [
+        "Human Physiology & Neural Control",
+        "Biotechnology & Its Applications",
+        "Human Reproduction & Embryology",
+        "Evolution & Origin of Life",
+        "Animal Kingdom & Structural Organisation"
+      ]
+    }
+  ],
+  "question_types": ["conceptual", "numerical", "assertion-reasoning"]
+}

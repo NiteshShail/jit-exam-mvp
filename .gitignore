@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / React
+web/node_modules/
+web/dist/
+.env
+.env.local
+
+# Generated local artifacts (keep sample_bank.json for demo, ignore huge custom banks)
+data/custom_bank*.json
+data/custom_bank*.enc
