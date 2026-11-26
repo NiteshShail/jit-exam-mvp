@@ -84,11 +84,20 @@ body {
 }
 
 .hero {
-  margin-bottom: 32px;
+  margin-bottom: 36px;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin: 0 0 8px;
 }
 
 .hero h1 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 600;
@@ -97,10 +106,37 @@ body {
   color: var(--ink);
 }
 
+.hero-lead {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--ink-muted-80);
+  margin: 0 0 20px;
+  max-width: 780px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
 .sub {
   color: var(--ink-muted-48);
   font-size: 14px;
-  line-height: 1.43;
+  line-height: 1.45;
   letter-spacing: -0.016em;
   margin: 0;
 }
@@ -121,6 +157,138 @@ body {
   color: #166534;
 }
 
+/* Explainer & Visual Diagram Section */
+.explainer-section {
+  margin-bottom: 48px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.compare-card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.compare-card.highlight {
+  border-color: var(--primary);
+}
+
+.compare-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted-48);
+  margin-bottom: 6px;
+}
+
+.compare-card.highlight .compare-label {
+  color: var(--primary);
+}
+
+.compare-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.compare-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted-80);
+  line-height: 1.5;
+}
+
+.diagram-card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.diagram-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.diagram-svg {
+  width: 100%;
+  min-width: 760px;
+  display: block;
+}
+
+.diagram-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider-soft);
+  font-size: 13px;
+}
+
+.diagram-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.diagram-links a:hover {
+  text-decoration: underline;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.step-tile {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.step-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.step-tile h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.step-tile p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted-48);
+  line-height: 1.45;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 40px 0;
+}
+
 .tabs {
   display: inline-flex;
   gap: 6px;
@@ -128,7 +296,7 @@ body {
   border: 1px solid var(--hairline);
   padding: 4px;
   border-radius: 9999px;
-  margin-bottom: 24px;
+  margin: 16px 0 24px;
   flex-wrap: wrap;
 }
 
@@ -199,7 +367,9 @@ input:focus {
   background: var(--canvas);
 }
 
+a.primary-link,
 button.primary {
+  display: inline-block;
   background: var(--primary);
   color: #ffffff;
   border: none;
@@ -209,8 +379,10 @@ button.primary {
   font-size: 15px;
   font-weight: 400;
   cursor: pointer;
+  text-decoration: none;
 }
 
+a.primary-link:hover,
 button.primary:hover {
   background: var(--primary-focus);
 }
@@ -220,18 +392,22 @@ button.primary:disabled {
   cursor: not-allowed;
 }
 
+a.secondary-link,
 button.secondary {
+  display: inline-block;
   background: var(--surface-pearl);
   color: var(--ink-muted-80);
   border: 1px solid var(--hairline);
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 9999px;
   font-family: var(--font-text);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
 }
 
+a.secondary-link:hover,
 button.secondary:hover {
   border-color: var(--primary);
   color: var(--primary);

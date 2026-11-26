@@ -1,6 +1,6 @@
 # Zero-Knowledge, Just-in-Time Exam Generation System (NEET MVP)
 
-> **Live Browser Demo:** [https://niteshshail.github.io/jit-exam-mvp/](https://niteshshail.github.io/jit-exam-mvp/) *(once GitHub Pages is enabled)*
+> **Live Browser Demo:** [https://niteshshail.github.io/jit-exam-mvp/](https://niteshshail.github.io/jit-exam-mvp/)
 
 ---
 
@@ -25,7 +25,7 @@ Think of it like a **locked deck of 1,200 cards** sitting on every desk: nobody 
 
 ![How a Zero-Knowledge Exam Prevents Leaks](docs/diagrams/how-it-works-steps.svg)
 
-> Interactive HTML version: [how-it-works-steps.html](docs/diagrams/how-it-works-steps.html)
+> Interactive HTML version: [how-it-works-steps.html](https://niteshshail.github.io/jit-exam-mvp/diagrams/how-it-works-steps.html)
 
 ---
 
@@ -51,7 +51,7 @@ Think of it like a **locked deck of 1,200 cards** sitting on every desk: nobody 
 
 ![Zero-Knowledge Just-in-Time Exam Generation Architecture](docs/diagrams/system-architecture.svg)
 
-> Interactive HTML version: [system-architecture.html](docs/diagrams/system-architecture.html)
+> Interactive HTML version: [system-architecture.html](https://niteshshail.github.io/jit-exam-mvp/diagrams/system-architecture.html)
 
 This repository includes **two** implementations that produce **bit-for-bit identical** exam papers for any 4-digit seed:
 1. **Python FastAPI + Encrypted Vault (`src/`)** — AES-256-GCM encrypted question bank, SHA-256 Counter-DRBG generator, CURBy-RNG integration, CLI auditor, and local web UI.
